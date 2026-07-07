@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menuiserie Vantighem — Menuiserie générale, charpente & couverture à Tournai</title>
+<meta name="description" content="Menuiserie générale bois, alu, PVC, charpente et couverture à Tournai. Châssis bois Tournai, charpente Hainaut, pose fenêtres Tournai. Devis gratuit sous 48h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FAF3E8;
+    --cream-deep: #EFE2CC;
+    --oak: #B9945C;
+    --walnut: #5A3A28;
+    --anthracite: #26241F;
+    --rust: #A2532B;
+    --ink: #2B2620;
+    --line: rgba(38,36,31,0.14);
+    --radius: 3px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--walnut);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    font-weight:500;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:var(--radius);
+    font-family:'Work Sans',sans-serif;
+    font-weight:600;
+    font-size:0.98rem;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.2s ease;
+  }
+  .btn:focus-visible{outline:2px solid var(--rust);outline-offset:3px;}
+  .btn-primary{background:var(--rust);color:var(--cream);}
+  .btn-primary:hover{background:#8a4623;}
+  .btn-ghost{background:transparent;color:var(--anthracite);border-color:var(--line);}
+  .btn-ghost:hover{background:rgba(38,36,31,0.05);}
+  .btn-dark{background:var(--anthracite);color:var(--cream);}
+  .btn-dark:hover{background:#3a372f;}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,243,232,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.25rem;
+    color:var(--anthracite);
+    display:flex;flex-direction:column;line-height:1.1;
+  }
+  .logo span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--oak);
+    font-weight:500;
+    margin-top:2px;
+  }
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{font-size:0.94rem;font-weight:500;text-decoration:none;color:var(--anthracite);}
+  .nav-call{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500;font-size:0.9rem;
+    display:flex;align-items:center;gap:8px;
+  }
+  .nav-menu-btn{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-menu-btn span{display:block;width:22px;height:2px;background:var(--anthracite);margin:5px 0;}
+
+  /* HERO */
+  .hero{padding:72px 0 40px;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(2.1rem, 4vw, 3.3rem);font-weight:600;margin:14px 0 22px;}
+  .hero p.lead{font-size:1.1rem;max-width:46ch;color:#4a4438;margin-bottom:30px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-meta{
+    margin-top:36px;display:flex;gap:28px;flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;font-size:0.8rem;color:#6b6252;
+  }
+  .hero-meta strong{display:block;color:var(--walnut);font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;}
+
+  .joint-visual{width:100%;}
+
+  /* DOVETAIL DIVIDER — signature motif */
+  .joint-divider{width:100%;height:56px;display:block;}
+
+  /* SERVICES */
+  .services{padding:64px 0;}
+  .section-head{max-width:60ch;margin-bottom:40px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-top:10px;font-weight:600;}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .service-card{
+    background:var(--cream-deep);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 26px;
+  }
+  .service-card .tag{
+    font-family:'IBM Plex Mono', monospace;font-size:0.7rem;
+    text-transform:uppercase;letter-spacing:0.1em;color:var(--oak);
+    margin-bottom:14px;display:block;font-weight:500;
+  }
+  .service-card h3{font-size:1.28rem;margin-bottom:10px;font-weight:600;}
+  .service-card p{color:#5a5344;font-size:0.96rem;margin:0;}
+
+  /* ZONE */
+  .zone{padding:56px 0;background:var(--anthracite);color:var(--cream);}
+  .zone .section-head h2{color:var(--cream);}
+  .zone .eyebrow{color:var(--oak);}
+  .zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .commune-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;}
+  .commune-list li{
+    font-family:'Fraunces', serif;font-size:1.05rem;font-weight:500;
+    padding-bottom:10px;border-bottom:1px solid rgba(250,243,232,0.18);
+  }
+  .zone p.lead{color:rgba(250,243,232,0.78);max-width:42ch;}
+
+  /* PREUVE SOCIALE */
+  .proof{padding:64px 0;}
+  .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .quote-card{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    position:relative;
+  }
+  .quote-card::before{
+    content:"\201C";
+    font-family:'Fraunces', serif;
+    font-size:2.6rem;color:var(--oak);
+    line-height:1;display:block;margin-bottom:6px;
+  }
+  .quote-card p{font-size:0.98rem;color:#4a4438;margin:0 0 16px;}
+  .quote-card .author{
+    font-family:'IBM Plex Mono', monospace;font-size:0.76rem;
+    color:var(--rust);text-transform:uppercase;letter-spacing:0.06em;
+  }
+
+  /* FORM */
+  .devis{padding:64px 0 80px;}
+  .devis-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:52px;align-items:start;}
+  .devis-side p{color:#5a5344;max-width:38ch;}
+  .devis-side .contact-line{
+    display:flex;align-items:center;gap:10px;margin-top:24px;
+    font-family:'IBM Plex Mono', monospace;font-size:0.94rem;
+  }
+  form{
+    background:var(--cream-deep);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;font-family:'IBM Plex Mono', monospace;font-size:0.72rem;
+    text-transform:uppercase;letter-spacing:0.08em;color:var(--walnut);margin-bottom:7px;font-weight:500;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;padding:12px 14px;
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--cream);font-family:'Work Sans',sans-serif;font-size:0.96rem;color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--rust);outline-offset:1px;
+  }
+  .field textarea{resize:vertical;min-height:96px;}
+  .form-note{font-size:0.8rem;color:#7a7263;margin-top:10px;}
+  #form-status{margin-top:14px;font-size:0.9rem;font-weight:500;display:none;}
+  #form-status.ok{color:#3d6b3d;display:block;}
+  #form-status.err{color:var(--rust);display:block;}
+
+  /* FOOTER */
+  footer{background:var(--anthracite);color:rgba(250,243,232,0.75);padding:44px 0 26px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;padding-bottom:26px;border-bottom:1px solid rgba(250,243,232,0.14);}
+  footer .logo{color:var(--cream);}
+  footer .logo span{color:var(--oak);}
+  .footer-col h4{
+    font-family:'IBM Plex Mono', monospace;font-size:0.72rem;text-transform:uppercase;
+    letter-spacing:0.1em;color:var(--oak);margin:0 0 12px;font-weight:500;
+  }
+  .footer-col p, .footer-col a{font-size:0.92rem;color:rgba(250,243,232,0.75);text-decoration:none;display:block;margin-bottom:6px;}
+  .footer-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    padding-top:20px;font-size:0.8rem;color:rgba(250,243,232,0.5);
+  }
+
+  /* MOBILE CTA BAR */
+  .mobile-cta{
+    display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;
+    background:var(--anthracite);padding:12px 16px;gap:10px;
+    box-shadow:0 -4px 16px rgba(0,0,0,0.2);
+  }
+  .mobile-cta a{flex:1;text-align:center;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;}
+    .service-grid{grid-template-columns:1fr;}
+    .zone-grid{grid-template-columns:1fr;gap:26px;}
+    .quote-grid{grid-template-columns:1fr;}
+    .devis-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed;top:64px;left:0;right:0;bottom:0;
+      background:var(--cream);flex-direction:column;justify-content:flex-start;
+      align-items:flex-start;padding:28px;gap:20px;
+      transform:translateX(100%);transition:transform 0.25s ease;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-menu-btn{display:block;}
+    .nav-call{display:none;}
+    .mobile-cta{display:flex;}
+    body{padding-bottom:70px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Vantighem<span>Bruno &amp; Simon — Depuis 2013</span></div>
+    <button class="nav-menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Nos métiers</a>
+      <a href="#zone">Zone d'intervention</a>
+      <a href="#avis">Avis clients</a>
+      <a href="#devis" class="btn btn-primary" style="margin-top:8px;">Demander un devis</a>
+    </nav>
+    <a class="nav-call" href="tel:+32692350715">
+      ☎ 069 23 50 15
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Menuiserie générale — Tournai &amp; Hainaut</span>
+      <h1>Le bois, l'alu et le PVC, façonnés avec le même soin depuis 2013</h1>
+      <p class="lead">Châssis bois, alu et PVC, charpente, ossature bois, couverture et étanchéité EPDM. Menuiserie Vantighem conçoit et pose sur mesure, de la première mesure à la finition.</p>
+      <div class="hero-ctas">
+        <a href="#devis" class="btn btn-primary">Demander un devis gratuit</a>
+        <a href="tel:+32692350715" class="btn btn-ghost">Appeler l'atelier — 069 23 50 15</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>12 ans</strong>d'atelier à Tournai</div>
+        <div><strong>Sur mesure</strong>bois · alu · PVC</div>
+        <div><strong>Tournai</strong>et communes voisines</div>
+      </div>
+    </div>
+    <div>
+      <svg class="joint-visual" viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Assemblage à queue d'aronde stylisé">
+        <rect x="20" y="20" width="380" height="340" rx="4" fill="var(--cream-deep)" stroke="var(--line)"/>
+        <g>
+          <path d="M60 100 L180 100 L200 130 L180 160 L60 160 Z" fill="var(--oak)" opacity="0.85"/>
+          <path d="M360 100 L240 100 L220 130 L240 160 L360 160 Z" fill="var(--walnut)"/>
+          <path d="M60 200 L180 200 L200 230 L180 260 L60 260 Z" fill="var(--walnut)"/>
+          <path d="M360 200 L240 200 L220 230 L240 260 L360 260 Z" fill="var(--oak)" opacity="0.85"/>
+          <line x1="60" y1="300" x2="360" y2="300" stroke="var(--rust)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="60" y1="320" x2="300" y2="320" stroke="var(--rust)" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<svg class="joint-divider" viewBox="0 0 1200 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0,28 L80,28 L100,8 L140,8 L160,28 L280,28 L300,48 L340,48 L360,28 L480,28 L500,8 L540,8 L560,28 L680,28 L700,48 L740,48 L760,28 L880,28 L900,8 L940,8 L960,28 L1080,28 L1100,48 L1140,48 L1160,28 L1200,28" fill="none" stroke="var(--oak)" stroke-width="2" opacity="0.55"/>
+</svg>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Nos métiers</span>
+      <h2>Trois savoir-faire, un même atelier</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="tag">Châssis &amp; portes</span>
+        <h3>Menuiserie bois, alu &amp; PVC</h3>
+        <p>Châssis bois Tournai, portes d'entrée et fenêtres sur mesure. Fabrication et pose adaptées à chaque façade, du bâti ancien au neuf.</p>
+      </div>
+      <div class="service-card">
+        <span class="tag">Structure</span>
+        <h3>Charpente &amp; ossature bois</h3>
+        <p>Charpente Hainaut traditionnelle ou industrielle, ossature bois pour extensions et rehausses. Calcul, taille et montage par l'atelier.</p>
+      </div>
+      <div class="service-card">
+        <span class="tag">Toiture</span>
+        <h3>Couverture &amp; étanchéité EPDM</h3>
+        <p>Couverture Tournai, zinguerie et membranes EPDM pour toitures plates. Diagnostic sur place avant chaque devis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="zone">
+  <div class="wrap zone-grid">
+    <div>
+      <span class="eyebrow">Zone d'intervention</span>
+      <h2 style="margin-top:10px;">L'atelier se déplace dans tout le Tournaisis</h2>
+      <p class="lead" style="margin-top:16px;">Basés à Ere, nous intervenons chez les particuliers et les professionnels de Tournai et des communes environnantes. Devis établi après une visite sur place.</p>
+    </div>
+    <ul class="commune-list">
+      <li>Tournai</li>
+      <li>Ere</li>
+      <li>Mouscron</li>
+      <li>Antoing</li>
+      <li>Leuze-en-Hainaut</li>
+      <li>Péruwelz</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proof" id="avis">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ce que disent nos clients</span>
+      <h2>Un travail qui parle pour lui-même</h2>
+    </div>
+    <div class="quote-grid">
+      <div class="quote-card">
+        <p>Le châssis en bois posé pour notre façade avant s'intègre parfaitement à la maison. Travail soigné et délais tenus.</p>
+        <div class="author">Sophie — Tournai</div>
+      </div>
+      <div class="quote-card">
+        <p>Charpente refaite pour l'extension du garage. L'équipe a su s'adapter à une structure ancienne sans mauvaise surprise.</p>
+        <div class="author">Marc — Ere</div>
+      </div>
+      <div class="quote-card">
+        <p>Toiture plate en EPDM posée en une journée, sans fuite depuis. Un artisan qui explique clairement chaque étape.</p>
+        <div class="author">Nathalie — Antoing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="devis" id="devis">
+  <div class="wrap devis-grid">
+    <div class="devis-side">
+      <span class="eyebrow">Devis gratuit</span>
+      <h2 style="margin-top:10px;font-size:clamp(1.6rem,3vw,2.1rem);">Décrivez votre projet, nous revenons vers vous sous 48h</h2>
+      <p style="margin-top:14px;">Menuiserie, charpente ou couverture : une visite sur place précède chaque devis, sans engagement.</p>
+      <div class="contact-line">☎ <a href="tel:+32692350715">069 23 50 15</a></div>
+      <div class="contact-line">📍 Chaussée Romaine 154, 7500 Tournai (Ere)</div>
+    </div>
+    <form id="devisForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" required>
+        </div>
+        <div class="field">
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" name="tel" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email">
+      </div>
+      <div class="field">
+        <label for="projet">Type de projet</label>
+        <select id="projet" name="projet">
+          <option>Châssis / fenêtres</option>
+          <option>Porte d'entrée</option>
+          <option>Charpente / ossature bois</option>
+          <option>Couverture / EPDM</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Votre projet en quelques mots</label>
+        <textarea id="message" name="message" placeholder="Ex : remplacement de 4 châssis bois, façade avant, maison des années 60..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Envoyer ma demande</button>
+      <p class="form-note">Réponse sous 48h ouvrées. Aucune obligation d'engagement.</p>
+      <p id="form-status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom:12px;">Vantighem<span>Bruno &amp; Simon</span></div>
+        <p>Menuiserie générale — bois, alu, PVC<br>Charpente · Couverture · EPDM</p>
+      </div>
+      <div class="footer-col">
+        <h4>Atelier</h4>
+        <p>Chaussée Romaine 154<br>7500 Tournai (Ere)</p>
+        <a href="tel:+32692350715">069 23 50 15</a>
+      </div>
+      <div class="footer-col">
+        <h4>Suivi de chantier</h4>
+        <a href="https://facebook.com/menuiserievantighem" target="_blank" rel="noopener">Facebook</a>
+        <a href="#devis">Demander un devis</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Menuiserie Vantighem Bruno &amp; Simon — SPRL</span>
+      <span>Site réalisé par DDEx — ericlegueret.com</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a href="tel:+32692350715" class="btn btn-ghost" style="color:#FAF3E8;border-color:rgba(250,243,232,0.3);">Appeler</a>
+  <a href="#devis" class="btn btn-primary">Devis gratuit</a>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  const form = document.getElementById('devisForm');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.className = '';
+    status.style.display = 'none';
+    const data = Object.fromEntries(new FormData(form).entries());
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('Erreur serveur');
+      status.textContent = 'Demande envoyée. Nous revenons vers vous sous 48h.';
+      status.className = 'ok';
+      form.reset();
+    } catch (err) {
+      status.textContent = "L'envoi a échoué. Merci d'appeler directement le 069 23 50 15.";
+      status.className = 'err';
+    }
+  });
+</script>
+
+</body>
+</html>
