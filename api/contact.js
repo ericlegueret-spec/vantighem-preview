@@ -1,4 +1,6 @@
-// api/contact.js — Vercel Serverless Function (DEBUG: expose erreur)
+// api/contact.js — Vercel Serverless Function
+// Credentials uniquement via variables d'environnement — jamais hardcodes.
+
 const nodemailer = require('nodemailer');
 
 module.exports = async (req, res) => {
@@ -6,6 +8,7 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
+    console.error('Variables GMAIL_USER / GMAIL_APP_PASSWORD manquantes');
     return res.status(500).json({ error: 'Configuration serveur incomplete' });
   }
   try {
@@ -22,16 +25,16 @@ module.exports = async (req, res) => {
       to: process.env.GMAIL_USER,
       replyTo: email || process.env.GMAIL_USER,
       subject: 'Nouvelle demande — Vantighem Menuiserie',
-      text: 'Nom: ' + (nom||'-') + '\nTel: ' + (tel||'-') + '\nEmail: ' + (email||'-') + '\nProjet: ' + (projet||'-') + '\nMessage: ' + (message||'-')
+      text:
+        'Nom     : ' + (nom || '-') + '\n' +
+        'Tel     : ' + (tel || '-') + '\n' +
+        'Email   : ' + (email || '-') + '\n' +
+        'Projet  : ' + (projet || '-') + '\n\n' +
+        'Message :\n' + (message || '-') + '\n'
     });
     return res.status(200).json({ success: true });
   } catch (err) {
     console.error('Erreur envoi mail:', err);
-    return res.status(500).json({
-      error: "Echec de l'envoi",
-      detail: String((err && err.message) || err),
-      code: (err && err.code) || null,
-      passLen: (process.env.GMAIL_APP_PASSWORD || '').length
-    });
+    return res.status(500).json({ error: "Echec de l'envoi" });
   }
 };
